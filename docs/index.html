@@ -55,6 +55,47 @@ input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--bd);bord
 <div class="mut" id="at"></div>
 <div id="cands"></div>
 
+<details class="card" id="help">
+<summary style="font-weight:600;cursor:pointer">How to read the ratings (what ✓ ✗ ? and the 6 checks mean)</summary>
+<div style="font-size:13.5px;margin-top:8px">
+<p><b>The symbols</b><br>
+<span class="g"><b>✓</b></span> The check passes, so it earns points.<br>
+<span class="r"><b>✗</b></span> The data was found but the rule isn’t met, so no points.<br>
+<span class="mut"><b>?</b></span> The data isn’t available or couldn’t be verified, so no points. It is not the same as a fail: the real answer is unknown.</p>
+<p><b>The score</b><br>The six checks add up to 10 points. <span class="g">8 or more</span> is high squeeze potential, <span class="y">5.5 to 8</span> is moderate, and <span class="r">below 5.5</span> is low. Only stocks with short float above 20% and days to cover above 3 are listed at all. A high score never guarantees a rise.</p>
+
+<p><b>1. Short float</b> (2 points)<br>
+<i>What:</i> the share of freely tradable shares that have been sold short.<br>
+<i>Why it matters:</i> shorts must buy shares back to close. The more of them there are, the more forced buying a price rise can trigger.<br>
+<i>Good:</i> <span class="g">high</span>. Above 20% passes and 30%+ is strong. Under 10% means little fuel. Extremely high levels also mean heavy bearish bets, so the stock can fall hard too.</p>
+
+<p><b>2. Days to cover</b> (1.5 points)<br>
+<i>What:</i> shares sold short divided by average daily volume, which is how many normal trading days shorts need to buy everything back.<br>
+<i>Why it matters:</i> a high number means shorts can’t exit quickly, so a squeeze can build and last longer. This app also uses it to set your sell-by date.<br>
+<i>Good:</i> <span class="g">high</span>. Above 3 passes and 5+ is strong. Under 2 means shorts can leave easily.</p>
+
+<p><b>3. Short interest trend</b> (1.5 points)<br>
+<i>What:</i> whether total shorts went up, down or stayed flat versus the previous report.<br>
+<i>Why it matters:</i> rising shorts means more people are betting against the stock, which adds squeeze fuel.<br>
+<i>Good:</i> <span class="g">up</span>. It is only reported twice a month, so it can be up to two weeks old.</p>
+
+<p><b>4. Borrow fee</b> (1.5 points)<br>
+<i>What:</i> the yearly cost of borrowing shares to short them, shown with its trend (up, down or flat).<br>
+<i>Why it matters:</i> a high and rising fee means shares are hard to find. Shorts pay more to stay in, and some are pushed to close.<br>
+<i>Good:</i> <span class="g">rising, and a high level</span>. A falling or very low fee means plenty of shares are available. The trend shows “?” for the first few days of scanning because it needs saved history.</p>
+
+<p><b>5. RVOL (relative volume)</b> (1.5 points)<br>
+<i>What:</i> today’s trading volume compared with normal volume. 2x means twice the usual.<br>
+<i>Why it matters:</i> a squeeze needs buyers. A volume surge shows fresh interest and makes a move easier to trust.<br>
+<i>Good:</i> <span class="g">high</span>. Above 1.5 passes and 3+ is strong. Below 1 means the stock is quiet.</p>
+
+<p><b>6. Breakout</b> (2 points)<br>
+<i>What:</i> whether the price closed above its highest price of the last 20 trading days, which is a simple version of “breaking resistance”.<br>
+<i>Why it matters:</i> breaking out can set off the stop-losses of shorts and attract momentum buyers.<br>
+<i>Good:</i> <span class="g">yes</span>. A stock stuck under resistance has no trigger yet.</p>
+</div>
+</details>
+
 <div class="warn">Data comes from Yahoo Finance and Interactive Brokers’ borrow-fee file, scanned each weekday after the US close, and can be wrong or delayed. Short interest updates only twice a month, and the borrow fee trend needs a few days of history before it shows. Anything unavailable shows “?” and earns no points. Confirm price, short float and borrow fee with your broker or <a target="_blank" rel="noopener" href="https://finviz.com/screener.ashx?v=111&f=geo_usa,sh_price_u5,sh_short_o20&o=-shortinterestshare" style="color:var(--ac)">Finviz</a> before buying. The rating is a rule-based score, not a prediction, and the exit date is a rule of thumb, not a guarantee. Penny stocks can fall fast. This is not financial advice, and I am not a financial advisor.</div>
 
 <script>
