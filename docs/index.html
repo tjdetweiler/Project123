@@ -24,9 +24,11 @@ input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--bd);bord
 .hide{display:none}.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.acts>*{flex:1 1 auto;padding:9px 10px;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}.chip{font-size:12px;border:1px solid var(--bd);border-radius:8px;padding:2px 7px}
 .sw{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;color:var(--tx)}.sw input{width:24px;height:24px;flex:none}
+@media (min-width:900px){body{max-width:1120px}#wrap{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start}#side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}#side .card{margin-top:10px}}
 </style>
 </head>
 <body>
+<div id="wrap"><main id="main">
 <h1>Penny Short Tracker</h1>
 <div class="sub">Automatic short squeeze scan for US penny stocks</div>
 
@@ -55,6 +57,11 @@ input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--bd);bord
 <div class="mut" id="at"></div>
 <div id="cands"></div>
 
+
+
+<div class="warn">Data comes from Yahoo Finance and Interactive Brokers’ borrow-fee file, scanned each weekday after the US close, and can be wrong or delayed. Short interest updates only twice a month, and the borrow fee trend needs a few days of history before it shows. Anything unavailable shows “?” and earns no points. Confirm price, short float and borrow fee with your broker or <a target="_blank" rel="noopener" href="https://finviz.com/screener.ashx?v=111&f=geo_usa,sh_price_u5,sh_short_o20&o=-shortinterestshare" style="color:var(--ac)">Finviz</a> before buying. The rating is a rule-based score, not a prediction, and the exit date is a rule of thumb, not a guarantee. Penny stocks can fall fast. This is not financial advice, and I am not a financial advisor.</div>
+</main>
+<aside id="side">
 <details class="card" id="help">
 <summary style="font-weight:600;cursor:pointer">How to read the ratings (what ✓ ✗ ? and the 6 checks mean)</summary>
 <div style="font-size:13.5px;margin-top:8px">
@@ -95,8 +102,7 @@ input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--bd);bord
 <i>Good:</i> <span class="g">yes</span>. A stock stuck under resistance has no trigger yet.</p>
 </div>
 </details>
-
-<div class="warn">Data comes from Yahoo Finance and Interactive Brokers’ borrow-fee file, scanned each weekday after the US close, and can be wrong or delayed. Short interest updates only twice a month, and the borrow fee trend needs a few days of history before it shows. Anything unavailable shows “?” and earns no points. Confirm price, short float and borrow fee with your broker or <a target="_blank" rel="noopener" href="https://finviz.com/screener.ashx?v=111&f=geo_usa,sh_price_u5,sh_short_o20&o=-shortinterestshare" style="color:var(--ac)">Finviz</a> before buying. The rating is a rule-based score, not a prediction, and the exit date is a rule of thumb, not a guarantee. Penny stocks can fall fast. This is not financial advice, and I am not a financial advisor.</div>
+</aside></div>
 
 <script>
 (function(){
@@ -185,6 +191,7 @@ function rh(){var o="";$("holdsw").classList.toggle("hide",!S.h.length);
  Array.prototype.forEach.call($("holds").querySelectorAll("[data-d]"),function(b){b.onclick=function(){S.h.splice(+b.getAttribute("data-d"),1);sv();rh();rc()}});
  Array.prototype.forEach.call($("holds").querySelectorAll("[data-c]"),function(b){b.onchange=function(){S.h[+b.getAttribute("data-c")].cp=+b.value||0;sv();rh()}});
  bn()}
+if(window.matchMedia&&window.matchMedia("(min-width:900px)").matches){$("help").open=true}
 rc();rh();load();
 })();
 </script>
