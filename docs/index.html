@@ -74,34 +74,34 @@ input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--bd);bord
 <p><b>The score</b><br>The six checks add up to 10 points. <span class="g">8 or more</span> is high squeeze potential, <span class="y">5.5 to 8</span> is moderate, and <span class="r">below 5.5</span> is low. Only stocks with short float above 20% and days to cover above 3 are listed at all. A high score never guarantees a rise.</p>
 
 <p><b>1. Short float</b> (2 points)<br>
-<i>What:</i> the share of freely tradable shares that have been sold short.<br>
-<i>Why it matters:</i> shorts must buy shares back to close. The more of them there are, the more forced buying a price rise can trigger.<br>
-<i>Good:</i> <span class="g">high</span>. Above 20% passes and 30%+ is strong. Under 10% means little fuel. Extremely high levels also mean heavy bearish bets, so the stock can fall hard too.</p>
+<i>What it is:</i> The share of freely tradable shares that have been sold short.<br>
+<i>Why it matters:</i> Shorts must buy shares back to close. The more of them there are, the more forced buying a price rise can trigger.<br>
+<i>Good:</i> <span class="g">Higher %</span>. Above 20% passes and 30%+ is strong. Under 10% means little fuel. Extremely high levels also mean heavy bearish bets, so the stock can fall hard too.</p>
 
 <p><b>2. Days to cover</b> (1.5 points)<br>
-<i>What:</i> shares sold short divided by average daily volume, which is how many normal trading days shorts need to buy everything back.<br>
-<i>Why it matters:</i> a high number means shorts can’t exit quickly, so a squeeze can build and last longer. This app also uses it to set your sell-by date.<br>
-<i>Good:</i> <span class="g">high</span>. Above 3 passes and 5+ is strong. Under 2 means shorts can leave easily.</p>
+<i>What it is:</i> Shares sold short divided by average daily volume, which is how many normal trading days shorts need to buy everything back.<br>
+<i>Why it matters:</i> A high number means shorts can’t exit quickly, so a squeeze can build and last longer. This app also uses it to set your sell-by date.<br>
+<i>Good:</i> <span class="g">Higher Number</span>. Above 3 passes and 5+ is strong. Under 2 means shorts can leave easily.</p>
 
 <p><b>3. Short interest trend</b> (1.5 points)<br>
-<i>What:</i> whether total shorts went up, down or stayed flat versus the previous report.<br>
-<i>Why it matters:</i> rising shorts means more people are betting against the stock, which adds squeeze fuel.<br>
-<i>Good:</i> <span class="g">up</span>. It is only reported twice a month, so it can be up to two weeks old.</p>
+<i>What it is:</i> Whether total shorts went up, down or stayed flat versus the previous report.<br>
+<i>Why it matters:</i> Rising shorts means more people are betting against the stock, which adds squeeze fuel.<br>
+<i>Good:</i> <span class="g">Rising Trend</span>. It is only reported twice a month, so it can be up to two weeks old.</p>
 
 <p><b>4. Borrow fee</b> (1.5 points)<br>
-<i>What:</i> the yearly cost of borrowing shares to short them, shown with its trend (up, down or flat).<br>
-<i>Why it matters:</i> a high and rising fee means shares are hard to find. Shorts pay more to stay in, and some are pushed to close.<br>
-<i>Good:</i> <span class="g">rising, and a high level</span>. A falling or very low fee means plenty of shares are available. The trend shows “?” for the first few days of scanning because it needs saved history.</p>
+<i>What it is:</i> The yearly cost of borrowing shares to short them, shown with its trend (up, down or flat).<br>
+<i>Why it matters:</i> A high and rising fee means shares are hard to find. Shorts pay more to stay in, and some are pushed to close.<br>
+<i>Good:</i> <span class="g">Rising, and a high level</span>. A falling or very low fee means plenty of shares are available. The trend shows “?” for the first few days of scanning because it needs saved history.</p>
 
 <p><b>5. RVOL (relative volume)</b> (1.5 points)<br>
-<i>What:</i> today’s trading volume compared with normal volume. 2x means twice the usual.<br>
-<i>Why it matters:</i> a squeeze needs buyers. A volume surge shows fresh interest and makes a move easier to trust.<br>
-<i>Good:</i> <span class="g">high</span>. Above 1.5 passes and 3+ is strong. Below 1 means the stock is quiet.</p>
+<i>What it is:</i> Today’s trading volume compared with normal volume. 2x means twice the usual.<br>
+<i>Why it matters:</i> A squeeze needs buyers. A volume surge shows fresh interest and makes a move easier to trust.<br>
+<i>Good:</i> <span class="g">Higher Volume</span>. Above 1.5 passes and 3+ is strong. Below 1 means the stock is quiet.</p>
 
 <p><b>6. Breakout</b> (2 points)<br>
-<i>What:</i> whether the price closed above its highest price of the last 20 trading days, which is a simple version of “breaking resistance”.<br>
-<i>Why it matters:</i> breaking out can set off the stop-losses of shorts and attract momentum buyers.<br>
-<i>Good:</i> <span class="g">yes</span>. A stock stuck under resistance has no trigger yet.</p>
+<i>What it is:</i> Whether the price closed above its highest price of the last 20 trading days, which is a simple version of “breaking resistance”.<br>
+<i>Why it matters:</i> Breaking out can set off the stop-losses of shorts and attract momentum buyers.<br>
+<i>Good:</i> <span class="g">Yes</span>. A stock stuck under resistance has no trigger yet.</p>
 </div>
 </details>
 </aside></div>
@@ -119,17 +119,17 @@ function pd(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
 function addTD(d,n){var x=new Date(d),k=n;while(k>0){x.setDate(x.getDate()+1);var w=x.getDay();if(w!==0&&w!==6)k--}return x}
 function num(x){return typeof x==="number"&&isFinite(x)?x:null}
 function tri(v){return v===true?1:v===false?0:-1}
-function trend(v){return v==="up"?1:(v==="down"||v==="flat")?0:-1}
+function trend(v){return v==="Up"?1:(v==="Down"||v==="Flat")?0:-1}
 
 /* rating out of 10 */
 function rate(c){
  var cr=[
-  ["Short float",c.sf==null?"?":c.sf+"%",c.sf==null?-1:+(c.sf>20),2],
-  ["Days to cover",c.dtc==null?"?":c.dtc,c.dtc==null?-1:+(c.dtc>3),1.5],
-  ["Short interest",c.si||"?",trend(c.si),1.5],
-  ["Borrow fee",(c.bf!=null?c.bf+"% ":"")+(c.bft||"?"),trend(c.bft),1.5],
-  ["RVOL",c.rv==null?"?":c.rv+"x",c.rv==null?-1:+(c.rv>1.5),1.5],
-  ["Breakout",c.brk===true?"yes":c.brk===false?"no":"?",tri(c.brk),2]];
+  ["Short float:",c.sf==null?"?":c.sf+"%",c.sf==null?-1:+(c.sf>20),2],
+  ["Days to cover:",c.dtc==null?"?":c.dtc,c.dtc==null?-1:+(c.dtc>3),1.5],
+  ["Short interest:",c.si||"?",trend(c.si),1.5],
+  ["Borrow fee:",(c.bf!=null?c.bf+"% ":"")+(c.bft||"?"),trend(c.bft),1.5],
+  ["RVOL:",c.rv==null?"?":c.rv+"x",c.rv==null?-1:+(c.rv>1.5),1.5],
+  ["Breakout:",c.brk===true?"Yes":c.brk===false?"No":"?",tri(c.brk),2]];
  var s=0,u=0;cr.forEach(function(x){if(x[2]===1)s+=x[3];if(x[2]===-1)u++});
  return{s:s,u:u,cr:cr}}
 function verdict(s){return s>=8?["High squeeze potential","g"]:s>=5.5?["Moderate","y"]:["Low","r"]}
