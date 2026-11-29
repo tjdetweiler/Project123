@@ -119,15 +119,16 @@ function pd(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
 function addTD(d,n){var x=new Date(d),k=n;while(k>0){x.setDate(x.getDate()+1);var w=x.getDay();if(w!==0&&w!==6)k--}return x}
 function num(x){return typeof x==="number"&&isFinite(x)?x:null}
 function tri(v){return v===true?1:v===false?0:-1}
-function trend(v){return v==="Up"?1:(v==="Down"||v==="Flat")?0:-1}
+function trend(v){v=String(v||"").toLowerCase();return v==="up"?1:(v==="down"||v==="flat")?0:-1}
+function cap(s){s=String(s);return s.charAt(0).toUpperCase()+s.slice(1)}
 
 /* rating out of 10 */
 function rate(c){
  var cr=[
   ["Short float:",c.sf==null?"?":c.sf+"%",c.sf==null?-1:+(c.sf>20),2],
   ["Days to cover:",c.dtc==null?"?":c.dtc,c.dtc==null?-1:+(c.dtc>3),1.5],
-  ["Short interest:",c.si||"?",trend(c.si),1.5],
-  ["Borrow fee:",(c.bf!=null?c.bf+"% ":"")+(c.bft||"?"),trend(c.bft),1.5],
+  ["Short interest:",cap(c.si||"?"),trend(c.si),1.5],
+  ["Borrow fee:",(c.bf!=null?c.bf+"% ":"")+cap(c.bft||"?"),trend(c.bft),1.5],
   ["RVOL:",c.rv==null?"?":c.rv+"x",c.rv==null?-1:+(c.rv>1.5),1.5],
   ["Breakout:",c.brk===true?"Yes":c.brk===false?"No":"?",tri(c.brk),2]];
  var s=0,u=0;cr.forEach(function(x){if(x[2]===1)s+=x[3];if(x[2]===-1)u++});
