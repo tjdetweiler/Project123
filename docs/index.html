@@ -55,7 +55,9 @@ input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--bd);bord
 
 <h2>Today’s scan</h2>
 <div class="mut" id="at"></div>
+<div class="row" style="margin:6px 0"><div><label>Minimum rating</label><select id="fmin"><option value="0">All</option><option value="5">5 and above</option><option value="7">7 and above</option><option value="8">8 and above</option></select></div><div class="mut" id="cnt" style="align-self:end"></div></div>
 <div id="cands"></div>
+<div class="acts" id="pager" style="display:none"><button id="pgPrev">‹ Prev</button><span class="mut" id="pgTxt" style="align-self:center;flex:none"></span><button id="pgNext">Next ›</button></div>
 
 
 
@@ -135,16 +137,23 @@ function verdict(s){return s>=8?["High squeeze potential","g"]:s>=5.5?["Moderate
 /* load the latest automatic scan */
 async function load(){var st=$("st");st.textContent="Loading…";
  try{var r=await fetch("data.json?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;var j=await r.json();
-  S.c=j.stocks||[];S.at=j.asof||"";sv();rc();
+  S.c=j.stocks||[];S.at=j.asof||"";PG=0;sv();rc();
   st.textContent=S.c.length?S.c.length+" candidates pass the short float and days-to-cover rules.":"No stock passed the rules in the latest scan."}
  catch(e){st.textContent="Couldn’t load the latest scan. Check your connection."}}
 $("scan").onclick=load;
 
+var MIN=(S.min==null?5:+S.min),PG=0;
 function held(t){return S.h.some(function(h){return h.t===t&&!h.sold})}
 function rc(){var o="";$("at").textContent=S.at?"Last scan: "+S.at:"";
  var L=S.c.map(function(c){return{c:c,r:rate(c)}}).sort(function(a,b){return b.r.s-a.r.s});
- if(!L.length)o='<div class="card mut">No results yet. Tap “Refresh”.</div>';
- L.forEach(function(x){var c=x.c,r=x.r,v=verdict(r.s);
+ var all=L.length;L=L.filter(function(x){return x.r.s>=MIN});
+ var pages=Math.max(1,Math.ceil(L.length/10));if(PG>=pages)PG=pages-1;if(PG<0)PG=0;var show=L.slice(PG*10,PG*10+10);
+ $("cnt").textContent=all?L.length+" of "+all+" stocks shown":"";
+ $("pager").style.display=pages>1?"flex":"none";$("pgTxt").textContent="Page "+(PG+1)+" of "+pages;
+ $("pgPrev").disabled=PG===0;$("pgNext").disabled=PG>=pages-1;
+ if(!all)o='<div class="card mut">No results yet. Tap “Refresh”.</div>';
+ else if(!L.length)o='<div class="card mut">No stocks rated '+MIN+'/10 or higher. Lower the minimum rating to see more.</div>';
+ show.forEach(function(x){var c=x.c,r=x.r,v=verdict(r.s);
   o+='<div class="card"><div class="top"><span class="tk">'+esc(c.t)+(c.p!=null?' <span class="mut">$'+c.p+'</span>':'')+'</span><span class="badge '+v[1]+'">'+r.s.toFixed(1)+' / 10</span></div>'+
   '<div class="mut">'+v[0]+(r.u?' · '+r.u+' of 6 checks unverified':'')+'</div><div class="chips">'+
   r.cr.map(function(k){return'<span class="chip '+(k[2]===1?"g":k[2]===0?"r":"mut")+'">'+(k[2]===1?"✓ ":k[2]===0?"✗ ":"? ")+esc(k[0])+" "+esc(k[1])+'</span>'}).join("")+'</div>'+
@@ -191,6 +200,10 @@ function rh(){var o="";$("holdsw").classList.toggle("hide",!S.h.length);
  Array.prototype.forEach.call($("holds").querySelectorAll("[data-d]"),function(b){b.onclick=function(){S.h.splice(+b.getAttribute("data-d"),1);sv();rh();rc()}});
  Array.prototype.forEach.call($("holds").querySelectorAll("[data-c]"),function(b){b.onchange=function(){S.h[+b.getAttribute("data-c")].cp=+b.value||0;sv();rh()}});
  bn()}
+$("fmin").value=String(MIN);
+$("fmin").onchange=function(){MIN=+$("fmin").value;S.min=MIN;PG=0;sv();rc()};
+$("pgPrev").onclick=function(){PG--;rc();$("at").scrollIntoView()};
+$("pgNext").onclick=function(){PG++;rc();$("at").scrollIntoView()};
 if(window.matchMedia&&window.matchMedia("(min-width:900px)").matches){$("help").open=true}
 rc();rh();load();
 })();
