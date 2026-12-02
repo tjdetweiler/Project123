@@ -4,6 +4,7 @@ Short float, days to cover, short interest change: Yahoo Finance.
 Borrow fee and its trend: Interactive Brokers public file + saved history."""
 import ftplib, io, json, os, time, datetime as dt
 import yfinance as yf
+import requests
 
 MIN_FEE = 1.0            # IBKR borrow fee % used to shortlist candidates
 MAX_CHECK = 600          # max symbols sent to the slower Yahoo short-data step
@@ -76,21 +77,22 @@ def metrics(d):
 
 
 def tv_universe():
-    """US stocks under $5 with decent volume, from TradingView's screener."""
-    from tradingview_screener import Query, Column
-    n, df = (Query()
-             .select("name", "close", "relative_volume_10d_calc", "average_volume_30d_calc")
-             .where(Column("close").between(MIN_PRICE, MAX_PRICE),
-                    Column("average_volume_30d_calc") > MIN_AVG_VOL,
-                    Column("exchange").isin(["NASDAQ", "NYSE", "AMEX"]))
-             .limit(3000)
-             .get_scanner_data())
+    """US stocks in the price range with decent volume, straight from TradingView's scanner (no extra package needed)."""
+    body = {"markets": ["america"], "symbols": {"query": {"types": []}, "tickers": []}, "options": {"lang": "en"},
+            "columns": ["name", "close", "relative_volume_10d_calc", "average_volume_30d_calc"],
+            "filter": [{"left": "close", "operation": "in_range", "right": [MIN_PRICE, MAX_PRICE]},
+                       {"left": "average_volume_30d_calc", "operation": "greater", "right": MIN_AVG_VOL},
+                       {"left": "exchange", "operation": "in_range", "right": ["NASDAQ", "NYSE", "AMEX"]}],
+            "sort": {"sortBy": "average_volume_30d_calc", "sortOrder": "desc"}, "range": [0, 3000]}
+    r = requests.post("https://scanner.tradingview.com/america/scan", json=body, timeout=60,
+                      headers={"User-Agent": "Mozilla/5.0", "Content-Type": "application/json"})
+    r.raise_for_status()
     uni = {}
-    for _, r in df.iterrows():
-        s = str(r["name"])
+    for row in r.json().get("data", []):
+        d = row["d"]
+        s = str(d[0])
         if s.isalpha():
-            rv = r.get("relative_volume_10d_calc")
-            uni[s] = {"p": float(r["close"]), "rv": float(rv) if rv == rv else None}
+            uni[s] = {"p": float(d[1]), "rv": float(d[2]) if d[2] is not None else None}
     print("TradingView universe", len(uni))
     if not uni:
         raise RuntimeError("empty TradingView result")
